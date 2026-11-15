@@ -6,12 +6,18 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned to the version the project is developed and tested with.
+          # Newer stable releases (3.47+) deprecate package:flutter/material.dart,
+          # which needs a planned migration rather than a surprise CI failure.
+          flutter-version: 3.38.3
+          cache: true
+      - run: flutter --version
       - run: flutter pub get
       - run: flutter analyze
       # Includes the solvability test for every level in assets/levels/.
@@ -20,6 +26,7 @@ jobs:
         with:
           deno-version: v2.x
       - run: deno test supabase/functions/warden-chat/guards_test.ts
+      - run: deno check supabase/functions/warden-chat/index.ts
       - run: bash scripts/check_secrets.sh
       # Build without any keys; the app runs in offline mode.
       - run: flutter build web --release
