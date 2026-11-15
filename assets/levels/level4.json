@@ -1,0 +1,23 @@
+{
+  "number": 4,
+  "theme": "speech",
+  "zoneId": "echo_terrace",
+  "initialFacts": {"message": 1, "deference": 2, "delivered": 0, "reach": 0},
+  "goal": {"fact": "reach", "cmp": "gte", "value": 9},
+  "allowedOps": ["setThreshold", "swapEffect"],
+  "lockedRuleIds": ["l4_courier"],
+  "maxEdits": 3,
+  "thresholdCandidates": [0, 2, 5, 9],
+  "rules": [
+    {"id": "l4_courier", "category": "cultural",
+     "when": {"fact": "message", "cmp": "gte", "value": 1},
+     "then": {"fact": "delivered", "value": 1}},
+    {"id": "l4_harmony_censor", "category": "cultural", "ops": ["setThreshold"],
+     "when": {"fact": "deference", "cmp": "lte", "value": 5},
+     "then": {"fact": "delivered", "value": 0}},
+    {"id": "l4_echo_chamber", "category": "legal", "ops": ["swapEffect"],
+     "when": {"fact": "delivered", "cmp": "gte", "value": 1},
+     "then": {"fact": "reach", "value": 1},
+     "effectOptions": [{"fact": "reach", "value": 1}, {"fact": "reach", "value": 9}]}
+  ]
+}

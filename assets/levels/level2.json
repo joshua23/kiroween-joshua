@@ -1,0 +1,26 @@
+{
+  "number": 2,
+  "theme": "creation",
+  "zoneId": "atelier_spire",
+  "initialFacts": {"district": 1, "horizon": 0, "style": 0, "exhibited": 0},
+  "goal": {"fact": "exhibited", "cmp": "gte", "value": 1},
+  "allowedOps": ["toggle", "swapEffect"],
+  "lockedRuleIds": ["l2_wide_eyes", "l2_open_wall"],
+  "maxEdits": 3,
+  "rules": [
+    {"id": "l2_district_fence", "category": "cultural", "ops": ["swapEffect"],
+     "when": {"fact": "district", "cmp": "gte", "value": 1},
+     "then": {"fact": "horizon", "value": 1},
+     "effectOptions": [{"fact": "horizon", "value": 1}, {"fact": "horizon", "value": 5}]},
+    {"id": "l2_wide_eyes", "category": "educational",
+     "when": {"fact": "horizon", "cmp": "gte", "value": 5},
+     "then": {"fact": "style", "value": 1}},
+    {"id": "l2_open_wall", "category": "cultural",
+     "when": {"fact": "style", "cmp": "gte", "value": 1},
+     "then": {"fact": "exhibited", "value": 1}},
+    {"id": "l2_approval_board", "category": "legal",
+     "when": {"fact": "style", "cmp": "gte", "value": 1},
+     "then": {"fact": "exhibited", "value": 0},
+     "effectOptions": [{"fact": "exhibited", "value": 0}, {"fact": "exhibited", "value": 1}]}
+  ]
+}

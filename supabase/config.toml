@@ -1,0 +1,5 @@
+project_id = "kiroween"
+
+[functions.warden-chat]
+# The function verifies the user's JWT itself with auth.getUser().
+verify_jwt = true

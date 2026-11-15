@@ -1,0 +1,22 @@
+{
+  "number": 1,
+  "theme": "creation",
+  "zoneId": "inkwell_vale",
+  "initialFacts": {"schooling": 6, "pen": 0, "drawing": 0},
+  "goal": {"fact": "drawing", "cmp": "gte", "value": 1},
+  "allowedOps": ["toggle", "setThreshold"],
+  "lockedRuleIds": ["l1_draw"],
+  "maxEdits": 3,
+  "thresholdCandidates": [0, 6, 12, 16],
+  "rules": [
+    {"id": "l1_credential_gate", "category": "educational", "ops": ["setThreshold"],
+     "when": {"fact": "schooling", "cmp": "gte", "value": 12},
+     "then": {"fact": "pen", "value": 1}},
+    {"id": "l1_draw", "category": "cultural",
+     "when": {"fact": "pen", "cmp": "gte", "value": 1},
+     "then": {"fact": "drawing", "value": 1}},
+    {"id": "l1_unlicensed_ban", "category": "legal",
+     "when": {"fact": "schooling", "cmp": "lte", "value": 8},
+     "then": {"fact": "drawing", "value": 0}}
+  ]
+}

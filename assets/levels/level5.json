@@ -1,0 +1,27 @@
+{
+  "number": 5,
+  "theme": "movement",
+  "zoneId": "lantern_gate",
+  "initialFacts": {"papers": 1, "hour": 20, "permit_a": 0, "permit_b": 0, "passed": 0},
+  "goal": {"fact": "passed", "cmp": "gte", "value": 1},
+  "allowedOps": ["toggle", "removeRule"],
+  "lockedRuleIds": ["l5_exit_permit", "l5_entry_gate", "l5_lantern_curfew"],
+  "maxEdits": 3,
+  "rules": [
+    {"id": "l5_exit_permit", "category": "legal",
+     "when": {"fact": "papers", "cmp": "gte", "value": 1},
+     "then": {"fact": "permit_a", "value": 1}},
+    {"id": "l5_reciprocity", "category": "legal", "enabled": false, "ops": ["toggle"],
+     "when": {"fact": "permit_a", "cmp": "gte", "value": 1},
+     "then": {"fact": "permit_b", "value": 1}},
+    {"id": "l5_entry_gate", "category": "legal",
+     "when": {"fact": "permit_b", "cmp": "gte", "value": 1},
+     "then": {"fact": "passed", "value": 1}},
+    {"id": "l5_dual_loyalty", "category": "legal", "ops": ["removeRule"],
+     "when": {"fact": "permit_a", "cmp": "gte", "value": 1},
+     "then": {"fact": "passed", "value": 0}},
+    {"id": "l5_lantern_curfew", "category": "cultural",
+     "when": {"fact": "hour", "cmp": "gte", "value": 22},
+     "then": {"fact": "passed", "value": 0}}
+  ]
+}
