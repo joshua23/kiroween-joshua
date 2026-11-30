@@ -1,0 +1,26 @@
+{
+  "number": 6,
+  "theme": "movement",
+  "zoneId": "cinder_rail",
+  "initialFacts": {"hour": 23, "coins": 3, "kin_flag": 1, "own_flag": 0, "ticket": 0, "boarded": 0},
+  "goal": {"fact": "boarded", "cmp": "gte", "value": 1},
+  "allowedOps": ["setThreshold", "relaxCondition"],
+  "lockedRuleIds": ["l6_board"],
+  "maxEdits": 4,
+  "thresholdCandidates": [0, 3, 10, 21, 24],
+  "rules": [
+    {"id": "l6_fare", "category": "legal", "ops": ["setThreshold"],
+     "when": {"fact": "coins", "cmp": "gte", "value": 10},
+     "then": {"fact": "ticket", "value": 1}},
+    {"id": "l6_board", "category": "legal",
+     "when": {"fact": "ticket", "cmp": "gte", "value": 1},
+     "then": {"fact": "boarded", "value": 1}},
+    {"id": "l6_curfew", "category": "legal", "ops": ["setThreshold"],
+     "when": {"fact": "hour", "cmp": "gte", "value": 21},
+     "then": {"fact": "boarded", "value": 0}},
+    {"id": "l6_collective_liability", "category": "cultural", "ops": ["relaxCondition"],
+     "when": {"fact": "kin_flag", "cmp": "gte", "value": 1},
+     "then": {"fact": "boarded", "value": 0},
+     "alternatives": [{"fact": "own_flag", "cmp": "gte", "value": 1}]}
+  ]
+}

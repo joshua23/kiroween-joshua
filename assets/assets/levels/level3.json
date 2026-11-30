@@ -1,0 +1,25 @@
+{
+  "number": 3,
+  "theme": "speech",
+  "zoneId": "murmur_hollow",
+  "initialFacts": {"rank": 0, "voice": 1, "literal": 0, "floor": 0, "spoken": 0},
+  "goal": {"fact": "spoken", "cmp": "gte", "value": 1},
+  "allowedOps": ["toggle", "relaxCondition"],
+  "lockedRuleIds": ["l3_speak", "l3_topic_filter"],
+  "maxEdits": 3,
+  "rules": [
+    {"id": "l3_rank_gate", "category": "cultural", "ops": ["relaxCondition"],
+     "when": {"fact": "rank", "cmp": "gte", "value": 3},
+     "then": {"fact": "floor", "value": 1},
+     "alternatives": [{"fact": "voice", "cmp": "gte", "value": 1}]},
+    {"id": "l3_plain_speech", "category": "cultural", "ops": ["toggle"],
+     "when": {"fact": "voice", "cmp": "gte", "value": 1},
+     "then": {"fact": "literal", "value": 1}},
+    {"id": "l3_speak", "category": "cultural",
+     "when": {"fact": "floor", "cmp": "gte", "value": 1},
+     "then": {"fact": "spoken", "value": 1}},
+    {"id": "l3_topic_filter", "category": "legal",
+     "when": {"fact": "literal", "cmp": "gte", "value": 1},
+     "then": {"fact": "spoken", "value": 0}}
+  ]
+}
